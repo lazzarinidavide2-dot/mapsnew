@@ -1,0 +1,29 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Atlante</title><link rel="stylesheet" href="maplibre-gl.css">
+<style>
+:root{--ink:#0d2530;--g:rgba(240,250,252,.55);--rim:rgba(255,255,255,.9);--acc:#b3296f}
+@media(prefers-color-scheme:dark){:root{--ink:#effaf8;--g:rgba(18,40,52,.55);--rim:rgba(255,255,255,.25);--acc:#e0528f}}
+*{box-sizing:border-box;margin:0}body,html{height:100%;overflow:hidden;font:15px system-ui,sans-serif;color:var(--ink)}
+#map{position:fixed;inset:0;background:#0e2433}
+.g{background:linear-gradient(135deg,var(--g),transparent 140%),var(--g);backdrop-filter:blur(16px) saturate(2);-webkit-backdrop-filter:blur(16px) saturate(2);border:1px solid var(--rim);box-shadow:inset 1px 1px 8px var(--rim),0 12px 32px #00192344;border-radius:26px}
+#top{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;width:min(390px,calc(100% - 20px));padding:6px;max-height:55%;overflow:auto;z-index:2}
+input,select{width:100%;border:0;background:none;color:inherit;font:inherit;font-size:16px;padding:10px 14px}
+button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:10px 14px;border-radius:20px;white-space:nowrap}
+button:active,button.on{background:var(--acc);color:#fff}
+#res button,#routes button{display:block;width:100%;text-align:left;white-space:normal}
+#bar{position:fixed;left:10px;right:10px;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;overflow-x:auto;padding:5px;z-index:2;width:fit-content;max-width:calc(100% - 20px);margin:auto}
+#msg{padding:6px 14px;font-size:13px}
+#pad{position:fixed;right:10px;bottom:calc(100px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,52px);padding:6px;z-index:2}
+[hidden]{display:none!important}
+.me{width:20px;height:20px;border-radius:50%;background:#1597a8;border:3px solid #fff;box-shadow:0 0 0 8px #1597a844}
+</style></head><body><div id="map"></div>
+<div id="top" class="g">
+<input id="from" placeholder="Partenza: la mia posizione" aria-label="Partenza">
+<input id="to" placeholder="Dove vuoi andare?" aria-label="Destinazione">
+<select id="mode" aria-label="Mezzo"><option value="car">In auto</option><option value="foot">A piedi</option><option value="bike">In bici</option></select>
+<div id="res"></div><div id="routes"></div><p id="msg" role="status"></p></div>
+<div id="bar" class="g"><button id="loc">Dove sono</button><button id="road">Strade</button><button id="sat">Satellite</button><button id="globe">Globo</button><button id="b3d">3D</button><button id="fp">Prima persona</button><button id="traffic">Traffico</button><button id="save">Scarica zona</button></div>
+<div id="pad" class="g" hidden><span></span><button data-k="f" aria-label="Avanti">▲</button><span></span><button data-k="l" aria-label="Gira a sinistra">↶</button><button data-k="b" aria-label="Indietro">▼</button><button data-k="r" aria-label="Gira a destra">↷</button></div>
+<script src="maplibre-gl.js"></script><script src="world.js"></script><script src="app.js"></script></body></html>
